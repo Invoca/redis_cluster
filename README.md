@@ -147,11 +147,8 @@ rake spec
 
 ### Releases
 
-To release a new version, update the version number in `version.rb` and run
-`bundle exec rake release`. This will create a Git tag for the version, push
-Git commits and tags to GitHub, and push the `.gem` file to Rubygems.
-
-The gem can be installed locally with `bundle exec rake install`.
+Releases are published by CI. To release a new version, bump the version in a pull request (a CHANGELOG entry is optional), then merge it to `invoca_master`.
+The Buildkite release step builds the gem, pushes it to Gemfury and tags the commit `v<version>`. If that tag already exists, the step does nothing. Do not run `rake release` locally.
 
 ### Benchmark test
 

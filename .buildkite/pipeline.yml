@@ -1,8 +1,22 @@
 ---
 steps:
   - label: ":ruby: Render Test Matrix"
+    key: test-matrix
     timeout_in_minutes: 10
     plugins:
       - ssh://git@github.com/Invoca/invoca-ruby-test-matrix-buildkite-plugin.git#main:
           min_ruby_version: '3.1'
           slack_notification_channel: '#dev-team-release-backend-tools-octothorpe'
+  - wait
+  - label: ":gem: Release"
+    key: gem-release
+    depends_on: [test-matrix]
+    if: build.branch == pipeline.default_branch
+    concurrency: 1
+    concurrency_group: "gem-release/${BUILDKITE_PIPELINE_SLUG}"
+    agents:
+      queue: ruby-3-3
+    env:
+      GITHUB_TOKEN_SOURCE: app
+    plugins:
+      - ssh://git@github.com/Invoca/invoca-gem-release-buildkite-plugin.git#f234b9f57921051f75b3c412b89a5d5de912431c: ~ # v2.1.1
