@@ -19,4 +19,4 @@ steps:
     env:
       GITHUB_TOKEN_SOURCE: app
     plugins:
-      - ssh://git@github.com/Invoca/invoca-gem-release-buildkite-plugin.git#f234b9f57921051f75b3c412b89a5d5de912431c: ~ # v2.1.1
+      - ssh://git@github.com/Invoca/invoca-gem-release-buildkite-plugin.git#3bb4a785e9e77bf2164124cece260d8f5c02b0ad: ~ # v2.1.1
